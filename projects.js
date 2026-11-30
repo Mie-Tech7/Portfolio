@@ -344,13 +344,17 @@ window.PORTFOLIO = {
       ],
       status: [
         ["design", "My work, from discovery to go live: the user flow and the feature set. The live public site shows them, with self serve signup and published pricing."],
-        ["unclaimed", "Not claimed: writing the code and the stack, how each feature works inside the app, and any AI features. The public site does not mention AI."]
+        ["unclaimed", "Not claimed: writing the code and the stack, and how each feature works inside the app. The public site does not mention AI; the AI image vectorizing below is from my own account of the app behind the sign in."]
       ],
       outcome: "The product went live, with a Founder Plan offered to apparel decorators. Customer and revenue numbers are not included because I have not verified them.",
       fde: {
         discovery: "Led the product with Brandon Watson from discovery through go live, starting from how shops actually run their jobs.",
         workflow: "Designed a shop's real job flow (quote, artwork approval, production stages, invoice) as one connected product.",
-        crm: "Designed customers, quotes, orders, production, inventory, invoicing and payments to work as one system."
+        integrations: "Provided the list of integrations the product needed. I did not build them, and they are not shown on the public site, so this comes from my own account of the project.",
+        data: "Provided the data model the product was built on. I did not write the SQL or the code, and the model is not shown on the public site, so this comes from my own account of the project.",
+        crm: "Designed customers, quotes, orders, production, inventory, invoicing and payments to work as one system.",
+        admin: "Designed the shop owner's side: staff accounts that give each team member access to the workflow they need, one dashboard for active orders, deadlines and status, and reports on shop activity. Behind the sign in, Brandon and I also have a platform admin page for running Apparel Flow itself.",
+        ai: "The app uses AI to vectorize images. This sits behind the sign in, so it comes from my own account, not the public site."
       },
       screensNote: "Public pages on the live site, signed out, Nov 8, 2026. The dashboard and production board are the site's own marketing images with sample shop names.",
       screens: [
