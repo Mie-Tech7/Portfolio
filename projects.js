@@ -6,6 +6,7 @@
 window.PORTFOLIO = {
   person: {
     name: "Joshua (Josh) Sutton",
+    heroName: "Joshua Sutton",
     headline: "I take a business's real workflow from the first discovery call to a live product, and direct AI coding agents to build it.",
     sub: "Founder of Revanta Product Studio in Houston. I run discovery, write the specs, data models and acceptance criteria, and direct Claude Code to build, test and ship AI native products and client systems: integrations, admin tools, testing and launch.",
     // Optional: fill these in before you publish. Empty values are hidden.
