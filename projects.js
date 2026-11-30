@@ -415,7 +415,7 @@ window.PORTFOLIO.projects.push({
 });
 
 (function () {
-  var order = ["conference-buddy", "validdata", "cb-medical-supply", "savvy-social-work", "prismart", "apparel-flow", "ttde"];
+  var order = ["apparel-flow", "cb-medical-supply", "conference-buddy", "validdata", "savvy-social-work", "prismart", "ttde"];
   window.PORTFOLIO.projects.sort(function (a, b) { return order.indexOf(a.slug) - order.indexOf(b.slug); });
   window.PORTFOLIO.projects.forEach(function (p) { if (!p.design && !p.builtLabel) p.builtLabel = "What shipped"; });
 })();
