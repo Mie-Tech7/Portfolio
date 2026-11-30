@@ -17,7 +17,7 @@
 
   // Hero
   var p = data.person;
-  document.getElementById("person-name").textContent = p.name;
+  document.getElementById("person-name").textContent = p.heroName || p.name;
   document.getElementById("index-name").textContent = p.name;
   document.getElementById("headline").textContent = p.headline;
   document.getElementById("sub").textContent = p.sub;
