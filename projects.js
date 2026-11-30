@@ -350,7 +350,8 @@ window.PORTFOLIO = {
       fde: {
         discovery: "Led the product with Brandon Watson from discovery through go live, starting from how shops actually run their jobs.",
         workflow: "Designed a shop's real job flow (quote, artwork approval, production stages, invoice) as one connected product.",
-        crm: "Designed customers, quotes, orders, production, inventory, invoicing and payments to work as one system."
+        crm: "Designed customers, quotes, orders, production, inventory, invoicing and payments to work as one system.",
+        admin: "Designed the shop owner's side: staff accounts that give each team member access to the workflow they need, one dashboard for active orders, deadlines and status, and reports on shop activity."
       },
       screensNote: "Public pages on the live site, signed out, Nov 8, 2026. The dashboard and production board are the site's own marketing images with sample shop names.",
       screens: [
