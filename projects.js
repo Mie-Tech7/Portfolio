@@ -8,7 +8,7 @@ window.PORTFOLIO = {
     name: "Joshua (Josh) Sutton",
     heroName: "Joshua Sutton",
     headline: "I take a business's real workflow from the first discovery call to a live product, and direct AI coding agents to build it.",
-    sub: "Founder of Revanta Product Studio in Houston. I run discovery, write the specs, data models and acceptance criteria, and direct Claude Code, an AI coding tool, to build, test and ship AI native products and client systems: integrations, admin tools, testing and launch.",
+    sub: "Founder of Revanta Product Studio in Houston. I run discovery, write the specs, data models and acceptance criteria, and direct Claude Code to build, test and ship AI native products and client systems: integrations, admin tools, testing and launch.",
     // Optional: fill these in before you publish. Empty values are hidden.
     email: "josh.sutton7@gmail.com",
     linkedin: "https://www.linkedin.com/in/joshua-sutton17/",
@@ -62,7 +62,7 @@ window.PORTFOLIO = {
         "The data lives in a Postgres database on Supabase, with 53 forward migrations (recorded step by step changes) and about 33 tables: events, conferences, sources, ingestion records, duplicate candidates, status checks, schedules, Power Lunch groups, push subscriptions, rate limits and audit tables.",
         "Clerk for sign in, with private data served through server routes that check who is asking.",
         "Vercel scheduled jobs for reminders and event status checks.",
-        "189 automated test files, including tests against a real Postgres database, privacy tests and an access test pack. Every change is checked automatically by CI (continuous integration), which runs lint, type checks, tests and a build, and release branches add a migration readiness gate."
+        "189 automated test files, including tests against a real Postgres database, privacy tests and an access test pack. Every change is checked automatically by CI, which runs lint, type checks, tests and a build, and release branches add a migration readiness gate."
       ],
       ai: [
         "Claude handles extraction, address lookup, tagging, ticket status reading, single field reads from flyer images and Power Lunch grouping.",
@@ -82,7 +82,7 @@ window.PORTFOLIO = {
         workflow: "Turned \"which side events can I actually get into\" into access labels, private address handling and a moderation workflow.",
         integrations: "Connected to event sources, an AI model, sign in, a database and notifications (Firecrawl, Eventbrite, Luma, Anthropic, Clerk, Supabase, Vercel scheduled jobs, web push).",
         data: "53 recorded database changes (migrations) covering event intake (ingestion), duplicate removal (deduplication), status history and privacy sensitive data.",
-        testing: "189 automated test files, including real database, privacy and access tests, run on every change (CI).",
+        testing: "189 automated test files, including real database, privacy and access tests, run in CI.",
         ai: "AI that only keeps details found in the source (grounded extraction), cited lookups, human review before publishing and rankings that can be explained (rules based).",
         admin: "Moderation with evidence, a conference editor, users, settings, logs and health."
       },
@@ -110,7 +110,7 @@ window.PORTFOLIO = {
         ["Agentic research workflow", "For each prospect, gather sources, extract signals and assemble the brief, run as durable background jobs, so long research keeps going through failures (retries and timeouts)."],
         ["Two AI models, routed by task (dual model routing)", "Sonnet for synthesis and the brief; Haiku for cheaper auxiliary steps such as sorting and pulling out facts (classification and extraction)."],
         ["Re-research before known calls", "With opt in Google Calendar access, the agent refreshes a prospect's brief before a scheduled call. Without calendar access, a manual refresh button does the same job, so the tool never depends on her granting access."],
-        ["Cost guardrails", "Background research spends usage credits for the AI service (API credits) while she is not using the tool, so the design includes a daily cost ceiling and a kill switch (an emergency off switch) in the runbook, the operating instructions."],
+        ["Cost guardrails", "Background research spends API credits while she is not using the tool, so the design includes a daily cost ceiling and a kill switch (an emergency off switch) in the runbook, the operating instructions."],
         ["Honest uncertainty", "The agent flags thin or conflicting evidence and offers to regenerate a brief when she is testing it skeptically."]
       ],
       principle: "The agent anticipates her work, never her conclusions. It researches in the background, adapts depth to how much signal exists and surfaces patterns across her prospect history. It never decides which prospects matter, never sends notifications outside the app and never hides its reasoning behind a recommendation.",
@@ -169,9 +169,9 @@ window.PORTFOLIO = {
       status: [
         ["built", "Everything listed under What shipped, verified in code."],
         ["built", "Live on prismart.app (checked Nov 8, 2026): the public site, the artist application and the Discover page with natural language and voice search. The public catalog showed no artworks when I checked."],
-        ["partial", "Manager revenue shows a placeholder value; spreadsheet (CSV) export of revenue is marked coming soon."],
+        ["partial", "Manager revenue shows a placeholder value; CSV export of revenue is marked coming soon."],
         ["planned", "ArtInFilms.com, the consumer \"as seen on\" storefront, is labeled coming soon."],
-        ["planned", "Automated tests and a CI (continuous integration) pipeline were not found in the repository."]
+        ["planned", "Automated tests and a CI pipeline were not found in the repository."]
       ],
       outcome: "A full marketplace platform covering supply onboarding, AI search, licensing, payments and a gallery cooperative portal, live at prismart.app. Catalog, usage and revenue numbers are not included because I have not verified them.",
       fde: {
@@ -192,7 +192,7 @@ window.PORTFOLIO = {
     {
       slug: "cb-medical-supply",
       name: "C&B Medical Supply",
-      tagline: "A physician facing site and a sales CRM (customer relationship management tool) on one customer record",
+      tagline: "A physician facing site and a sales CRM on one customer record",
       kind: "Client build delivered to a business owner",
       role: "Architect and product lead, from spec to working build. I wrote the spec and data model and directed the build with Claude Code.",
       client: "C&B Medical Supply, a distributor of amniotic membrane allografts (AlexiGraft, AlexiFuse).",
@@ -211,7 +211,7 @@ window.PORTFOLIO = {
         ["Lead conversion", "Admins and managers convert a qualified lead into a new or existing account."],
         ["Account approval workflow", "Pending efficacy review, approved, denied, active customer and inactive, mirroring how a facility gets cleared to order a biologic."],
         ["Activity tracking", "Calls and touchpoints logged against a lead or an account, so anyone can see when a customer was last contacted and by whom."],
-        ["Owner visibility", "Admins and managers see the whole organization's pipeline; reps see their own work. This is enforced in the database, not just hidden in the interface (UI)."]
+        ["Owner visibility", "Admins and managers see the whole organization's pipeline; reps see their own work. This is enforced in the database, not just hidden in the UI."]
       ],
       architecture: [
         "Built so one system can serve several companies without mixing their data (multitenant from day one): every table carries an organization id, and security definer helper functions (privileged database functions) resolve the caller's organization and role, so the same codebase can serve another distributor under its own brand.",
@@ -220,11 +220,11 @@ window.PORTFOLIO = {
       ],
       ai: [
         "Automation in this build is workflow automation: form to lead, assignment, status transitions, conversion and activity logging.",
-        "The Anthropic SDK (the software development kit for connecting to Claude) is installed and an AI interactions table exists in the schema, but no AI feature is wired up yet. No AI features are claimed for this build."
+        "The Anthropic SDK is installed and an AI interactions table exists in the schema, but no AI feature is wired up yet. No AI features are claimed for this build."
       ],
       status: [
         ["built", "Marketing site, lead capture, CRM dashboard, leads, accounts, assignment, status workflows, conversion and activity tracking, verified in code."],
-        ["planned", "Associate training: an 8 week rep training program. The tables exist and a PRD (product requirements document) was written; there is no training UI yet."],
+        ["planned", "Associate training: an 8 week rep training program. The tables exist and a PRD was written; there is no training UI yet."],
         ["planned", "Surgery scheduling and order tracking: orders carry a surgery date and order items carry lot and expiration, but there is no UI for them yet."],
         ["partial", "The physician portal (recent orders, quick reorder, upcoming surgeries) is a placeholder screen."]
       ],
@@ -268,7 +268,7 @@ window.PORTFOLIO = {
       problem: "The instructor teaches social workers how to reason through ASWB licensing exam questions. Her question bank lived in an older quiz tool (ClassMarker), and every year she revises questions as the ASWB blueprint changes. In 2026 the blueprint itself changed: on August 3, 2026 the exam consolidated from four content areas to three. Editing hundreds of questions by hand, then moving them into a new testing environment, was slow and error prone, and she had no mobile app for students.",
       built: [
         ["Admin console", "Question bank, question editor, question sets, teaching notes, content areas, users and settings."],
-        ["ClassMarker import wizard", "Five steps: upload, preview, AI tagging, confirm with a duplicate check, summary. Extraction from the spreadsheet (CSV) export is deterministic code, meaning fixed rules rather than AI, that validates the required columns, and questions land as drafts, never straight to students."],
+        ["ClassMarker import wizard", "Five steps: upload, preview, AI tagging, confirm with a duplicate check, summary. Extraction from the CSV export is deterministic code, meaning fixed rules rather than AI, that validates the required columns, and questions land as drafts, never straight to students."],
         ["Session import", "The instructor pastes the text of a teaching session email, an edge function (a small program that runs on the server) parses it into a structured question set with zod validation (a check against a fixed format) and a retry, she previews it, and one database function commits the whole set atomically (all at once, or not at all)."],
         ["Question editor with an AI co-pilot", "Drafts a question in the instructor's voice and drafts the three explanations for the wrong answer choices (distractor rationales) on request. Everything the AI writes is editable and saved as a draft before the instructor publishes."],
         ["Drafts grounded in the instructor's writing (retrieval)", "A similarity search (pgvector) pulls the closest rationales the instructor authored and gives them to Claude as examples, so drafts follow her teaching style."],
@@ -297,7 +297,7 @@ window.PORTFOLIO = {
       fde: {
         discovery: "Started from the instructor's real workflow, a yearly revision and a migration off ClassMarker, and delivered an admin console plus a student app.",
         workflow: "Turned \"redo my questions every year\" into import, AI assisted revision, review and publish, with blueprint year versioning.",
-        integrations: "Imports from the old quiz tool (ClassMarker CSV), AI services (Anthropic, OpenAI embeddings), Supabase Edge Functions and Vercel deploys from CI (continuous integration).",
+        integrations: "Imports from the old quiz tool (ClassMarker CSV), AI services (Anthropic, OpenAI embeddings), Supabase Edge Functions and Vercel deploys from CI.",
         data: "30 migrations (recorded database changes), an atomic commit function (saves a whole set or nothing) and row level security as the only access boundary.",
         testing: "126 row level security test cases (tests of who can see what) and schema validation (checking AI output against a fixed format) with retries on AI output.",
         ai: "Retrieval grounded generation (AI drafts built from her own writing), structured output parsing, cost logging and rate limits, and human review before anything reaches students.",
@@ -442,14 +442,14 @@ window.PORTFOLIO.projects.push({
   sections: [
     ["My role", [
       "I owned product for the rebuild of both the exterior and interior door catalogs. I worked directly with 13 multimillion dollar vendors, including Masonite and Andersen, to bring their custom door lines onto one platform that customers use online from home and that associates use in store. My team built both sides of it: every Build and Buy door experience on homedepot.com, where shoppers design a custom door and buy it themselves, and the in-store platform that Home Depot associates use to lead customers through a design with even more customization options.",
-      "Day to day, I translated the business process into Features and Enablers, broke Epics into PI roadmaps, set definition of done and acceptance criteria with the teams, and ran System Demos. I led a team of 17 and ran change management and release readiness for releases across 2,000+ locations."
+      "Day to day, I translated the business process into Features and Enablers, broke Epics into PI (program increment) roadmaps, set definition of done and acceptance criteria with the teams, and ran System Demos. I led a team of 17 and ran change management and release readiness for releases across 2,000+ locations."
     ]],
     ["The AI behind it", [
-      "Every custom door is a set of choices: style, size, glass, finish, color and hardware, and not every combination can be built. We used machine learning (ML) to work out which specifications could be offered together with other features and colors. The ML did not mature as fast as we planned, so we built a process driven, human in the loop workflow where the model proposed combinations and people verified them in defined steps before they went live."
+      "Every custom door is a set of choices: style, size, glass, finish, color and hardware, and not every combination can be built. We used machine learning to work out which specifications could be offered together with other features and colors. The ML did not mature as fast as we planned, so we built a process driven, human in the loop workflow where the model proposed combinations and people verified them in defined steps before they went live."
     ]],
     ["The key call: launch in waves, not all at once", [
       "The big tradeoff was timing. We could wait until the ML, every vendor and every store were ready and launch the full catalog at once, or launch only what our half machine, half human process had built and checked, wave by wave.",
-      "I chose the rolling launch. The first stores and vendors went live early, and their feedback shaped improvements to the site for both shoppers and vendors. As each new vendor came on board, we shipped features built from that feedback and from user experience (UX) research, so every wave launched on a better platform than the last. That is why the platform was already supporting $500M+ in sales in under 6 months, with less than half of the catalog live."
+      "I chose the rolling launch. The first stores and vendors went live early, and their feedback shaped improvements to the site for both shoppers and vendors. As each new vendor came on board, we shipped features built from that feedback and from UX research, so every wave launched on a better platform than the last. That is why the platform was already supporting $500M+ in sales in under 6 months, with less than half of the catalog live."
     ]],
     ["The modernization", [
       "The same platform then went through a three year modernization that moved the legacy system to the cloud, for a business tied to $750M+ in revenue."
