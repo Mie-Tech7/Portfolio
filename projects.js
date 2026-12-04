@@ -427,7 +427,7 @@ window.PORTFOLIO.projects.push({
   role: "Product Experience Manager, The Home Depot (employee)",
   period: "February 2023 to July 2025",
   glanceLabel: "At a glance",
-  glanceNote: "The $500M+, $1B, $3B and $750M+ figures are employer reported.",
+  glanceNote: "The $500M+, $1B and $3B figures are employer reported.",
   glance: [
     "$500M+ in sales in under 6 months of launch, with less than half the catalog live",
     "Doors category: about $1B a year, forecast to reach $3B by year 3 of the full catalog being online",
@@ -435,8 +435,7 @@ window.PORTFOLIO.projects.push({
     "Exterior and interior door catalogs, rebuilt from the ground up",
     "Two experiences: online Build and Buy for shoppers, and an associate-led in-store platform with deeper customization",
     "Machine learning to work out which door options can be built together (valid spec combinations), with a human in the loop process when the model lagged",
-    "Team of 17 · release readiness across 2,000+ stores",
-    "Three year cloud modernization of the same platform, tied to $750M+ in revenue"
+    "Team of 17 · release readiness across 2,000+ stores"
   ],
   problem: "Custom doors are a big business for The Home Depot, but the catalog behind them was falling short. It was missing options customers wanted, and the provider behind it was bought by a competitor. Home Depot needed its own catalog, fast, with more choice than before.",
   sections: [
@@ -448,11 +447,8 @@ window.PORTFOLIO.projects.push({
       "Every custom door is a set of choices: style, size, glass, finish, color and hardware, and not every combination can be built. We used machine learning to work out which specifications could be offered together with other features and colors. The ML did not mature as fast as we planned, so we built a process driven, human in the loop workflow where the model proposed combinations and people verified them in defined steps before they went live."
     ]],
     ["The key call: launch in waves, not all at once", [
-      "The big tradeoff was timing. We could wait until the ML, every vendor and every store were ready and launch the full catalog at once, or launch only what our half machine, half human process had built and checked, wave by wave.",
-      "I chose the rolling launch. The first stores and vendors went live early, and their feedback shaped improvements to the site for both shoppers and vendors. As each new vendor came on board, we shipped features built from that feedback and from UX research, so every wave launched on a better platform than the last. That is why the platform was already supporting $500M+ in sales in under 6 months, with less than half of the catalog live."
-    ]],
-    ["The modernization", [
-      "The same platform then went through a three year modernization that moved the legacy system to the cloud, for a business tied to $750M+ in revenue."
+      "The big tradeoff was timing. We could wait until the ML, every vendor and every store were ready and launch the full catalog at once, or launch in waves.",
+      "Leadership decided at the C suite level to roll the platform out store by store. I proposed doing the same with vendors: bring each vendor live as its line was ready instead of waiting for all 13. The first stores and vendors went live early, and their feedback shaped improvements to the site for both shoppers and vendors. As each new vendor came on board, we shipped features built from that feedback and from UX research, so every wave launched on a better platform than the last. That is why the platform was already supporting $500M+ in sales in under 6 months, with less than half of the catalog live."
     ]],
     ["What it taught me", [
       "Enterprise transformation is won on the operating model and the people. Launching in waves, listening to the first stores and vendors, and getting release readiness right across 2,000+ locations mattered as much as the software. It is the same way I run forward deployed work today: ship to real users early, learn, and expand."
@@ -464,7 +460,6 @@ window.PORTFOLIO.projects.push({
   fde: {
     discovery: "Rebuilt the custom door catalog after the old provider was bought by a competitor, through launch across 2,000+ stores.",
     workflow: "Brought 13 vendors' door lines into one platform for online shoppers and in-store associates.",
-    integrations: "Three year cloud modernization of the legacy platform.",
     data: "Spec combination rules for what could be offered with other features and colors.",
     ai: "ML for valid spec combinations, with a human in the loop process when the model lagged."
   },
