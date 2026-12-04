@@ -15,7 +15,7 @@ window.PORTFOLIO = {
     github: "https://github.com/Mie-Tech7"
   },
 
-  method: "Each case study says how its claims were checked: against the project's code where I had the repository, or against the live public site where I did not. Each one also says what is built, what is partly built and what is still planned. Screenshots come from public pages or from local copies running fictional demo data. I have left out usage and revenue numbers I have not verified.",
+  method: "Studio product claims are checked against code or the live site. Figures from in-seat enterprise work are employer reported and labelled as such. Each studio case study also says what is built, what is partly built and what is still planned. Screenshots come from public pages or from local copies running fictional demo data.",
 
   capabilities: [
     { key: "discovery", label: "Discovery to go live" },
@@ -418,8 +418,52 @@ window.PORTFOLIO.projects.push({
   screens: []
 });
 
+/* In-seat enterprise work: employee work at The Home Depot, listed after the studio products. No logos or images. */
+window.PORTFOLIO.projects.push({
+  slug: "home-depot-custom-door-catalog",
+  name: "The Home Depot: Custom Door Catalog Platform",
+  navName: "The Home Depot",
+  kind: "In-seat enterprise work",
+  role: "Product Experience Manager, The Home Depot (employee)",
+  period: "February 2023 to July 2025",
+  glanceLabel: "At a glance",
+  glanceNote: "The $500M+, $1B, $3B and $750M+ figures are employer reported.",
+  glance: [
+    "$500M+ in sales in under 6 months of launch, with less than half the catalog live",
+    "Doors category: about $1B a year, forecast to reach $3B by year 3 of the full catalog being online",
+    "13 multimillion dollar vendor companies, including Masonite and Andersen",
+    "Exterior and interior door catalogs, rebuilt from the ground up",
+    "Two experiences: online Build and Buy for shoppers, and an associate-led in-store platform with deeper customization",
+    "Team of 17 · release readiness across 2,000+ stores",
+    "Three year cloud modernization of the same platform, tied to $750M+ in revenue"
+  ],
+  problem: "Custom doors are a big business for The Home Depot, but the catalog behind them was falling short. It was missing options customers wanted, and the provider behind it was bought by a competitor. Home Depot needed its own catalog, fast, with more choice than before.",
+  sections: [
+    ["My role", [
+      "I owned product for the rebuild of both the exterior and interior door catalogs. I worked directly with 13 multimillion dollar vendors, including Masonite and Andersen, to bring their custom door lines onto one platform that customers use online from home and that associates use in store. My team built both sides of it: every Build and Buy door experience on homedepot.com, where shoppers design a custom door and buy it themselves, and the in-store platform that Home Depot associates use to lead customers through a design with even more customization options.",
+      "Day to day, I translated the business process into Features and Enablers, broke Epics into PI roadmaps, set definition of done and acceptance criteria with the teams, and ran System Demos. I led a team of 17 and ran change management and release readiness for releases across 2,000+ locations."
+    ]],
+    ["The key call: launch in waves, not all at once", [
+      "The big tradeoff was timing. We could wait until every vendor and every store was 100% ready and launch one complete product, or roll the platform out store by store and vendor by vendor.",
+      "I chose the rolling launch. The first stores and vendors went live early, and their feedback shaped improvements to the site for both shoppers and vendors. As each new vendor came on board, we shipped features built from that feedback and from UX research, so every wave launched on a better platform than the last. That is why the platform was already supporting $500M+ in sales in under 6 months, with less than half of the catalog live."
+    ]],
+    ["The modernization", [
+      "The same platform then went through a three year modernization that moved the legacy system to the cloud, for a business tied to $750M+ in revenue."
+    ]],
+    ["What it taught me", [
+      "Enterprise transformation is won on the operating model and the people. Launching in waves, listening to the first stores and vendors, and getting release readiness right across 2,000+ locations mattered as much as the software. It is the same way I run forward deployed work today: ship to real users early, learn, and expand."
+    ]]
+  ],
+  link: {
+    href: "https://www.homedepot.com/b/Doors-Windows-Exterior-Doors-Front-Doors-Fiberglass-Doors/N-5yc1vZc94b",
+    text: "See the Build and Buy doors live on homedepot.com",
+    newTab: true
+  },
+  stack: []
+});
+
 (function () {
-  var order = ["apparel-flow", "cb-medical-supply", "conference-buddy", "validdata", "savvy-social-work", "prismart", "ttde"];
+  var order = ["apparel-flow", "cb-medical-supply", "conference-buddy", "validdata", "savvy-social-work", "prismart", "ttde", "home-depot-custom-door-catalog"];
   window.PORTFOLIO.projects.sort(function (a, b) { return order.indexOf(a.slug) - order.indexOf(b.slug); });
   window.PORTFOLIO.projects.forEach(function (p) { if (!p.design && !p.builtLabel) p.builtLabel = "What shipped"; });
 })();
