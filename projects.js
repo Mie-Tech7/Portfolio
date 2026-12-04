@@ -44,7 +44,7 @@ window.PORTFOLIO = {
         { value: "53", label: "database migrations, the recorded step by step changes to the database structure" },
         { value: "189", label: "automated test files" }
       ],
-      problem: "At a conference like AfroTech, the official agenda is a fraction of the week. Most of the value is in side events: mixers, dinners, company hosted sessions and invite only gatherings. They are scattered across Eventbrite, Luma, Instagram flyers and group chats, they change or sell out without notice, and attendees end up double booked or walking to a venue they cannot get into. I created Conference Buddy to put the whole week in one place, tell people which events fit them, and say plainly what access each one needs.",
+      problem: "At conferences like SXSW and AfroTech, the official agenda is a fraction of the week. Most of the value is in side events: mixers, dinners, company hosted sessions and invite only gatherings. They are scattered across Eventbrite, Luma, Instagram flyers and group chats, they change or sell out without notice, and attendees end up double booked or walking to a venue they cannot get into. I created Conference Buddy to put the whole week in one place, tell people which events fit them, and say plainly what access each one needs.",
       built: [
         ["Event discovery", "Official and Side events tabs, search and filters. An event is listed only when it has been approved, has not been removed, and has not ended in the conference's local time."],
         ["My Schedule", "Save events, a day by day timeline, overlapping events flagged rather than silently blocked, and export to a calendar file."],
