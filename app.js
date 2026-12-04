@@ -162,7 +162,7 @@
       caps.forEach(function (c) {
         if (proj.fde[c.key]) fde.appendChild(el("li", null, [el("b", { text: c.label }), el("span", { text: proj.fde[c.key] })]));
       });
-      wrap.appendChild(el("section", { class: "block" }, [el("h3", { text: "Relevant to FDE and AI product roles" }), fde]));
+      wrap.appendChild(el("section", { class: "block" }, [el("h3", { text: "Relevant to forward deployed engineer (FDE) and AI product roles" }), fde]));
     }
 
     // Screens

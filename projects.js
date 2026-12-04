@@ -8,7 +8,7 @@ window.PORTFOLIO = {
     name: "Joshua (Josh) Sutton",
     heroName: "Joshua Sutton",
     headline: "I take a business's real workflow from the first discovery call to a live product, and direct AI coding agents to build it.",
-    sub: "Founder of Revanta Product Studio in Houston. I run discovery, write the specs, data models and acceptance criteria, and direct Claude Code to build, test and ship AI native products and client systems: integrations, admin tools, testing and launch.",
+    sub: "Founder of Revanta Product Studio in Houston. I run discovery, write the specs, data models and acceptance criteria, and direct Claude Code, an AI coding tool, to build, test and ship AI native products and client systems: integrations, admin tools, testing and launch.",
     // Optional: fill these in before you publish. Empty values are hidden.
     email: "josh.sutton7@gmail.com",
     linkedin: "https://www.linkedin.com/in/joshua-sutton17/",
@@ -36,12 +36,12 @@ window.PORTFOLIO = {
       kind: "My product, live",
       live: "https://conferencebuddy.ai",
       liveLabel: "conferencebuddy.ai",
-      role: "Founder and product lead. I designed the product and data model, wrote the specs and acceptance criteria, and directed the build with Claude Code: ingestion pipeline, moderation, recommendations, the attendee app and the admin console.",
+      role: "Founder and product lead. I designed the product and data model, wrote the specs and acceptance criteria, and directed the build with Claude Code: the pipeline that collects events (ingestion), moderation, recommendations, the attendee app and the admin console.",
       client: "My own product, operated by Revanta Product Studio",
       stack: ["Next.js 15", "React", "Clerk", "Supabase Postgres", "Row level security", "Anthropic Claude", "Firecrawl", "Vercel cron", "Web push", "Vitest"],
       facts: [
         { value: "116", label: "AfroTech 2026 events tracked on the live site, Nov 8, 2026" },
-        { value: "53", label: "database migrations" },
+        { value: "53", label: "database migrations, the recorded step by step changes to the database structure" },
         { value: "189", label: "automated test files" }
       ],
       problem: "At a conference like AfroTech, the official agenda is a fraction of the week. Most of the value is in side events: mixers, dinners, company hosted sessions and invite only gatherings. They are scattered across Eventbrite, Luma, Instagram flyers and group chats, they change or sell out without notice, and attendees end up double booked or walking to a venue they cannot get into. I created Conference Buddy to put the whole week in one place, tell people which events fit them, and say plainly what access each one needs.",
@@ -50,23 +50,23 @@ window.PORTFOLIO = {
         ["My Schedule", "Save events, a day by day timeline, overlapping events flagged rather than silently blocked, and export to a calendar file."],
         ["Recommendations with a reason", "Events are ranked by rules over the attendee's role, goals, stage, industries and school, plus signals from what they save. Each pick shows a \"Why this\" line, and sold out events sort last."],
         ["Access labels", "Every event shows one clear label: conference pass, RSVP required, invitation only, or access to be confirmed. An unknown access type is never shown as open, and private invite only events never show an address or map pin."],
-        ["AI assisted ingestion", "A pipeline pulls candidate events from Firecrawl, Eventbrite and Luma. Claude extracts event rows from pasted text, flyers and fetched pages, fills missing addresses through web search, suggests categories and tags, and reads ticket status from event pages."],
+        ["AI assisted event collection (ingestion)", "A pipeline pulls candidate events from Firecrawl, Eventbrite and Luma. The AI model Claude reads pasted text, flyers and fetched pages and turns them into event records (extraction), fills missing addresses through web search, suggests categories and tags, and reads ticket status from event pages."],
         ["Moderation queue", "Every submitted or ingested event lands as pending. An admin approves, rejects or holds it with the source evidence beside it, so nothing is listed without review."],
-        ["Shareable plans", "Public, non indexed pages for an attendee's week or a single day, showing first name only."],
+        ["Shareable plans", "Public pages for an attendee's week or a single day that search engines do not list (non indexed), showing first name only."],
         ["Power Lunches", "Attendees opt in, and an admin generates lunch groups of four to six with Claude. Only group members and admins can load a group; everyone else gets \"not found\"."],
         ["Day of event tools", "Installable web app, a push reminder an hour before a saved event starts, and quick check ins (in line, inside, skipped, left) with a rating and no location tracking."],
         ["Multi conference", "One page per conference, an editions import script and an admin conference editor. The public site lists 53 conferences, and AfroTech 2026 has the deepest coverage."],
         ["Admin console", "Moderation, conference editor, users, settings, logs, issues, an RSVP link export and a service health page."]
       ],
       architecture: [
-        "Supabase Postgres with 53 forward migrations and about 33 tables: events, conferences, sources, ingestion records, duplicate candidates, status checks, schedules, Power Lunch groups, push subscriptions, rate limits and audit tables.",
+        "The data lives in a Postgres database on Supabase, with 53 forward migrations (recorded step by step changes) and about 33 tables: events, conferences, sources, ingestion records, duplicate candidates, status checks, schedules, Power Lunch groups, push subscriptions, rate limits and audit tables.",
         "Clerk for sign in, with private data served through server routes that check who is asking.",
         "Vercel scheduled jobs for reminders and event status checks.",
-        "189 automated test files, including tests against a real Postgres database, privacy tests and an access test pack. CI runs lint, type checks, tests and a build, and release branches add a migration readiness gate."
+        "189 automated test files, including tests against a real Postgres database, privacy tests and an access test pack. Every change is checked automatically by CI (continuous integration), which runs lint, type checks, tests and a build, and release branches add a migration readiness gate."
       ],
       ai: [
         "Claude handles extraction, address lookup, tagging, ticket status reading, single field reads from flyer images and Power Lunch grouping.",
-        "Grounding rules: any extracted value that is not in the source text is dropped, and a looked up address is kept only if the cited page contains it.",
+        "Guardrails against made up details (grounding rules): any extracted value that is not in the source text is dropped, and a looked up address is kept only if the cited page contains it.",
         "People decide what is published. AI output feeds the moderation queue and never lists an event by itself.",
         "Recommendations are deliberately rules based, so every ranking can be explained in one line."
       ],
@@ -80,10 +80,10 @@ window.PORTFOLIO = {
       fde: {
         discovery: "Took a scattered, fast changing problem to a live product that ran through AfroTech 2026 week.",
         workflow: "Turned \"which side events can I actually get into\" into access labels, private address handling and a moderation workflow.",
-        integrations: "Firecrawl, Eventbrite, Luma, Anthropic, Clerk, Supabase, Vercel scheduled jobs and web push.",
-        data: "53 migrations covering ingestion, deduplication, status history and privacy sensitive data.",
-        testing: "189 test files, real database tests, privacy and access tests in CI.",
-        ai: "Grounded extraction, cited lookups, human review before publishing and explainable rules based ranking.",
+        integrations: "Connected to event sources, an AI model, sign in, a database and notifications (Firecrawl, Eventbrite, Luma, Anthropic, Clerk, Supabase, Vercel scheduled jobs, web push).",
+        data: "53 recorded database changes (migrations) covering event intake (ingestion), duplicate removal (deduplication), status history and privacy sensitive data.",
+        testing: "189 automated test files, including real database, privacy and access tests, run on every change (CI).",
+        ai: "AI that only keeps details found in the source (grounded extraction), cited lookups, human review before publishing and rankings that can be explained (rules based).",
         admin: "Moderation with evidence, a conference editor, users, settings, logs and health."
       },
       screensNote: "Public pages on the live site, signed out, Nov 8, 2026.",
@@ -97,7 +97,7 @@ window.PORTFOLIO = {
     {
       slug: "ttde",
       name: "TTDE",
-      tagline: "Design for an agentic pre call research assistant",
+      tagline: "Design for an AI assistant that researches prospects before each sales call (an agentic pre call research assistant)",
       kind: "Client engagement, design phase",
       design: true,
       designNote: "Design and specs. No code reviewed. This case study covers product and system design only.",
@@ -107,10 +107,10 @@ window.PORTFOLIO = {
       problem: "The client sells transformation engagements to organizations, and her view is that the truth about an organization lives in the room, not in a dashboard. Before every sales call she needed a fast, honest picture of the prospect: what public filings, job posts and news say about how the organization actually works. That research took hours per prospect and was easy to skip when the calendar filled up.",
       built: [
         ["Discovery decisions", "I locked the four decisions that change the architecture before writing the spec: who uses it on day one (the client only, as an internal pre call instrument), where data comes from (annual reports and 10-K filings, job postings, news, employee reviews), what it produces (a tiered prospect brief in a four layer matrix through her transformation lens, plus a diagnostic chat), and build intent (a Claude Code build brief)."],
-        ["Agentic research workflow", "For each prospect, gather sources, extract signals and assemble the brief, run as durable background jobs so long research survives retries and timeouts."],
-        ["Dual model routing", "Sonnet for synthesis and the brief; Haiku for cheaper auxiliary steps such as classification and extraction."],
+        ["Agentic research workflow", "For each prospect, gather sources, extract signals and assemble the brief, run as durable background jobs, so long research keeps going through failures (retries and timeouts)."],
+        ["Two AI models, routed by task (dual model routing)", "Sonnet for synthesis and the brief; Haiku for cheaper auxiliary steps such as sorting and pulling out facts (classification and extraction)."],
         ["Re-research before known calls", "With opt in Google Calendar access, the agent refreshes a prospect's brief before a scheduled call. Without calendar access, a manual refresh button does the same job, so the tool never depends on her granting access."],
-        ["Cost guardrails", "Background research spends API credits while she is not using the tool, so the design includes a daily cost ceiling and a kill switch in the runbook."],
+        ["Cost guardrails", "Background research spends usage credits for the AI service (API credits) while she is not using the tool, so the design includes a daily cost ceiling and a kill switch (an emergency off switch) in the runbook, the operating instructions."],
         ["Honest uncertainty", "The agent flags thin or conflicting evidence and offers to regenerate a brief when she is testing it skeptically."]
       ],
       principle: "The agent anticipates her work, never her conclusions. It researches in the background, adapts depth to how much signal exists and surfaces patterns across her prospect history. It never decides which prospects matter, never sends notifications outside the app and never hides its reasoning behind a recommendation.",
@@ -122,8 +122,8 @@ window.PORTFOLIO = {
       fde: {
         discovery: "Turned an expert's methodology and sales process into four architecture decisions and a buildable spec.",
         workflow: "Mapped her pre call research routine into an agent that prepares the brief before she needs it.",
-        integrations: "Designed web data ingest, Google Calendar OAuth with a manual fallback, and durable workflows.",
-        ai: "Agent design with clear limits, model routing by task, cost ceilings, a kill switch and explicit uncertainty."
+        integrations: "Designed web data collection (ingest), opt in Google Calendar access (OAuth) with a manual fallback, and workflows that survive failures (durable workflows).",
+        ai: "AI agent design with clear limits, the right model for each task (model routing), cost ceilings, a kill switch and stated uncertainty (explicit uncertainty)."
       },
       screens: []
     },
@@ -140,45 +140,45 @@ window.PORTFOLIO = {
       stack: ["Next.js 14", "Supabase Postgres", "Row level security", "Genkit", "Gemini 2.5 Pro", "Langfuse", "Stripe", "Resend", "Sentry", "PostHog", "React Three Fiber", "WebXR", "Vercel"],
       facts: [
         { value: "5", label: "user roles, each with its own dashboard" },
-        { value: "23", label: "tables across 7 migrations" },
-        { value: "~70", label: "row level security policies" }
+        { value: "23", label: "tables across 7 migrations, the recorded step by step database changes" },
+        { value: "~70", label: "rules in the database for who can see or change each record (row level security policies)" }
       ],
       problem: "Set designers need the right artwork for a scene quickly, with rights cleared, and they think in descriptions (\"moody blue abstract for a detective's apartment\") rather than catalog filters. Independent artists and galleries have no direct channel to productions. PrismArt is a two sided marketplace that connects them, starting with galleries in Texas and Louisiana.",
       built: [
         ["Five roles with their own dashboards", "Artist, gallery, manager (representing several artists), set designer and admin, with separate CEO and CTO admin views."],
         ["Artist supply side", "A multistep application with admin review, artwork upload with metadata and pricing, plus portfolio, pricing, analytics and agreements pages."],
-        ["Natural language and voice search", "A set designer types or speaks a description. Gemini extracts structured attributes (style, mood, subject, color palette, era, medium), the app searches the catalog on those attributes, then Gemini scores and explains each match, showing which attributes matched. If the AI step fails, search falls back to keyword search."],
-        ["AI auto tagging", "Uploaded artwork is tagged by Gemini vision, single or in batches, with a correction endpoint so people can fix tags and the corrections are stored."],
+        ["Natural language and voice search", "A set designer types or speaks a description. The AI model Gemini extracts structured attributes (style, mood, subject, color palette, era, medium), the app searches the catalog on those attributes, then Gemini scores and explains each match, showing which attributes matched. If the AI step fails, search falls back to keyword search."],
+        ["AI auto tagging", "Uploaded artwork is tagged automatically by Gemini vision (the AI model reading the image), one at a time or in batches. People can fix wrong tags through a correction endpoint, and the corrections are stored."],
         ["Set designer workflow", "Projects, filming locations, artwork selections, side by side compare, team members, an activity feed and budget tracking."],
-        ["Licensing as a state machine", "Draft, negotiation (with proposed changes and counter offers), approved, active, expired. A scheduled job expires agreements and triggers notifications."],
-        ["Payments and notifications", "Stripe payment intents and a checkout webhook; in app notifications plus email through Resend."],
+        ["Licensing as fixed stages (a state machine)", "Draft, negotiation (with proposed changes and counter offers), approved, active, expired. A scheduled job expires agreements and triggers notifications."],
+        ["Payments and notifications", "Payments through Stripe (payment intents and a checkout webhook, an automatic notice back from Stripe about checkout events); in app notifications plus email through Resend."],
         ["Gallery cooperative portal", "Cooperatives, member galleries, a roster and a revenue dashboard for a group of galleries selling together."],
-        ["AR preview", "A QR code deep link opens an artwork in an augmented reality preview page. The public site still labels AR preview as coming soon."]
+        ["AR (augmented reality) preview", "A QR code deep link (a link that opens straight to one artwork) opens an artwork in an augmented reality preview page. The public site still labels AR preview as coming soon."]
       ],
       architecture: [
-        "Supabase Postgres with 23 tables across 7 migrations and about 70 row level security policies, with one role enum shared by every policy.",
-        "AI flows built with Genkit. Every search and tagging run is traced in Langfuse as one trace with spans for extract, search and score, so latency and failures show per step.",
+        "A Postgres database on Supabase with 23 tables across 7 migrations and about 70 row level security policies (rules for who can see which records), with one shared list of roles (a role enum) used by every policy.",
+        "AI flows are built with Genkit. Every search and tagging run is recorded in Langfuse as one trace with spans for extract, search and score, so delays (latency) and failures show per step.",
         "Sentry for errors and PostHog for product analytics."
       ],
       ai: [
         "A three step search pipeline: extract attributes, structured database search, then AI relevance scoring with reasoning.",
         "Graceful degradation: any AI failure falls back to keyword search.",
         "Vision tagging with human corrections stored for later review.",
-        "Langfuse tracing on every AI call."
+        "Every AI call is recorded and traceable (Langfuse tracing)."
       ],
       status: [
         ["built", "Everything listed under What shipped, verified in code."],
         ["built", "Live on prismart.app (checked Nov 8, 2026): the public site, the artist application and the Discover page with natural language and voice search. The public catalog showed no artworks when I checked."],
-        ["partial", "Manager revenue shows a placeholder value; CSV export of revenue is marked coming soon."],
+        ["partial", "Manager revenue shows a placeholder value; spreadsheet (CSV) export of revenue is marked coming soon."],
         ["planned", "ArtInFilms.com, the consumer \"as seen on\" storefront, is labeled coming soon."],
-        ["planned", "Automated tests and a CI pipeline were not found in the repository."]
+        ["planned", "Automated tests and a CI (continuous integration) pipeline were not found in the repository."]
       ],
       outcome: "A full marketplace platform covering supply onboarding, AI search, licensing, payments and a gallery cooperative portal, live at prismart.app. Catalog, usage and revenue numbers are not included because I have not verified them.",
       fde: {
-        workflow: "Turned rights clearance into an explicit agreement state machine with negotiation and expiry.",
-        integrations: "Stripe, Resend, Sentry, PostHog, Gemini through Genkit and Supabase.",
-        data: "Five role marketplace schema with row level security on every table.",
-        ai: "Natural language and voice search with structured extraction, explained AI scoring, a deterministic fallback and per step tracing.",
+        workflow: "Turned rights clearance into fixed agreement stages (a state machine) with negotiation and expiry.",
+        integrations: "Payments, email, error tracking, analytics, AI and database services (Stripe, Resend, Sentry, PostHog, Gemini through Genkit, Supabase).",
+        data: "Marketplace data design (schema) for five roles, with access rules on every table (row level security).",
+        ai: "Search by plain description or voice (natural language), attributes pulled out first (structured extraction), explained AI scoring, a predictable keyword fallback (deterministic) and per step tracing.",
         admin: "CEO and CTO admin views, gallery and cooperative management, and artist application review."
       },
       screensNote: "Public pages on the live site, signed out, Nov 8, 2026.",
@@ -192,39 +192,39 @@ window.PORTFOLIO = {
     {
       slug: "cb-medical-supply",
       name: "C&B Medical Supply",
-      tagline: "A physician facing site and a sales CRM on one customer record",
+      tagline: "A physician facing site and a sales CRM (customer relationship management tool) on one customer record",
       kind: "Client build delivered to a business owner",
       role: "Architect and product lead, from spec to working build. I wrote the spec and data model and directed the build with Claude Code.",
       client: "C&B Medical Supply, a distributor of amniotic membrane allografts (AlexiGraft, AlexiFuse).",
       stack: ["Next.js 16", "React 19", "Supabase Postgres", "Row level security", "Tailwind v4", "shadcn", "TanStack Table", "Vercel"],
       facts: [
         { value: "4", label: "roles: admin, manager, rep, physician" },
-        { value: "37", label: "row level security policies" },
+        { value: "37", label: "database rules controlling who can see which records (row level security policies)" },
         { value: "9", label: "lead statuses in the sales workflow" }
       ],
-      problem: "C&B sells surgical biologics to surgeons, ASCs and hospitals through a small team of reps. Leads came in from many places, follow up lived in people's heads, and the owner had no single view of which rep had which account, who had been contacted, and which accounts were cleared to buy. Surgeons also needed a credible, specialty specific site with clinical evidence before they would talk to a rep.",
+      problem: "C&B sells surgical biologics to surgeons, ASCs (ambulatory surgery centers) and hospitals through a small team of reps. Leads came in from many places, follow up lived in people's heads, and the owner had no single view of which rep had which account, who had been contacted, and which accounts were cleared to buy. Surgeons also needed a credible, specialty specific site with clinical evidence before they would talk to a rep.",
       built: [
         ["Physician facing site", "Product pages for AlexiGraft and AlexiFuse, ten surgical application pages by specialty, five surgical technique pages, a clinical evidence library with case studies, pages for physicians and for reps, and a quote request form."],
-        ["Lead capture", "The contact form posts through a server action with a honeypot field and writes straight into the CRM's leads table, so a website inquiry becomes a lead with no copy and paste."],
+        ["Lead capture", "A website inquiry becomes a lead with no copy and paste: the contact form posts through a server action (code that runs on the server) and writes straight into the CRM's leads table, with a honeypot field (a hidden field that catches spam bots) as a spam filter."],
         ["Sales CRM", "Dashboard (total leads, active accounts, open opportunities, activities logged today, recent leads, today's tasks), leads, accounts, contacts, opportunities and activities."],
         ["Lead assignment and handoffs", "Leads are assigned to reps, filtered as Unassigned, Mine, Converted or All, and moved through new, assigned, open, contacted, second contact, nurturing, qualified, disqualified and converted. A rep can update only the leads assigned to them."],
         ["Lead conversion", "Admins and managers convert a qualified lead into a new or existing account."],
         ["Account approval workflow", "Pending efficacy review, approved, denied, active customer and inactive, mirroring how a facility gets cleared to order a biologic."],
         ["Activity tracking", "Calls and touchpoints logged against a lead or an account, so anyone can see when a customer was last contacted and by whom."],
-        ["Owner visibility", "Admins and managers see the whole organization's pipeline; reps see their own work. This is enforced in the database, not just hidden in the UI."]
+        ["Owner visibility", "Admins and managers see the whole organization's pipeline; reps see their own work. This is enforced in the database, not just hidden in the interface (UI)."]
       ],
       architecture: [
-        "Multitenant from day one: every table carries an organization id, and security definer helper functions resolve the caller's organization and role, so the same codebase can serve another distributor under its own brand.",
-        "37 row level security policies and 8 forward only migrations.",
-        "A pre push git hook blocks accidental pushes unless explicitly confirmed."
+        "Built so one system can serve several companies without mixing their data (multitenant from day one): every table carries an organization id, and security definer helper functions (privileged database functions) resolve the caller's organization and role, so the same codebase can serve another distributor under its own brand.",
+        "37 row level security policies (rules for who can see which records) and 8 forward only migrations (recorded step by step database changes).",
+        "A safety check before code is sent to the shared repository (a pre push git hook) blocks accidental pushes unless explicitly confirmed."
       ],
       ai: [
         "Automation in this build is workflow automation: form to lead, assignment, status transitions, conversion and activity logging.",
-        "The Anthropic SDK is installed and an AI interactions table exists in the schema, but no AI feature is wired up yet. No AI features are claimed for this build."
+        "The Anthropic SDK (the software development kit for connecting to Claude) is installed and an AI interactions table exists in the schema, but no AI feature is wired up yet. No AI features are claimed for this build."
       ],
       status: [
         ["built", "Marketing site, lead capture, CRM dashboard, leads, accounts, assignment, status workflows, conversion and activity tracking, verified in code."],
-        ["planned", "Associate training: an 8 week rep training program. The tables exist and a PRD was written; there is no training UI yet."],
+        ["planned", "Associate training: an 8 week rep training program. The tables exist and a PRD (product requirements document) was written; there is no training UI yet."],
         ["planned", "Surgery scheduling and order tracking: orders carry a surgery date and order items carry lot and expiration, but there is no UI for them yet."],
         ["partial", "The physician portal (recent orders, quick reorder, upcoming surgeries) is a placeholder screen."]
       ],
@@ -232,8 +232,8 @@ window.PORTFOLIO = {
       fde: {
         discovery: "Translated a distributor's real sales motion into a site, a lead pipeline and an approval workflow.",
         workflow: "Account statuses model how a facility actually gets cleared to buy a biologic: efficacy review, approval, active customer.",
-        integrations: "White label ready (organization branding and tenant isolation in the data model); website form to CRM.",
-        data: "Multitenant schema, enum driven workflows, row level security by role and forward migrations.",
+        integrations: "Ready to resell under another company's brand (white label ready: organization branding and tenant isolation in the data model); website form feeds the CRM.",
+        data: "Multitenant schema (many companies, one system), status lists that drive workflows (enums), access by role (row level security) and forward migrations.",
         crm: "Lead routing, assignment, rep handoffs, conversion, account status and activity history.",
         admin: "Role based CRM console for the owner, managers and reps."
       },
@@ -255,36 +255,36 @@ window.PORTFOLIO = {
     {
       slug: "savvy-social-work",
       name: "Savvy Social Work",
-      tagline: "ASWB exam prep with an AI assisted question pipeline",
+      tagline: "ASWB (Association of Social Work Boards) exam prep with an AI assisted question pipeline",
       kind: "Client build delivered to a business owner",
       role: "Architect and product lead. I owned the architecture, data model and AI pipeline and directed the build of both apps with Claude Code; the instructor owns the content and curates the question sets.",
       client: "A licensed social work exam instructor (Savvy Social Work)",
       stack: ["pnpm monorepo", "Next.js 14", "Expo", "React Native", "Supabase Postgres", "pgvector", "Row level security", "Anthropic Claude", "OpenAI embeddings", "Supabase Edge Functions", "zod", "Vitest", "GitHub Actions", "Vercel"],
       facts: [
-        { value: "126", label: "row level security test cases" },
-        { value: "30", label: "forward migrations" },
+        { value: "126", label: "tests of who can see what (row level security test cases)" },
+        { value: "30", label: "recorded step by step database changes (forward migrations)" },
         { value: "2", label: "apps on one database: admin console and student app" }
       ],
       problem: "The instructor teaches social workers how to reason through ASWB licensing exam questions. Her question bank lived in an older quiz tool (ClassMarker), and every year she revises questions as the ASWB blueprint changes. In 2026 the blueprint itself changed: on August 3, 2026 the exam consolidated from four content areas to three. Editing hundreds of questions by hand, then moving them into a new testing environment, was slow and error prone, and she had no mobile app for students.",
       built: [
         ["Admin console", "Question bank, question editor, question sets, teaching notes, content areas, users and settings."],
-        ["ClassMarker import wizard", "Five steps: upload, preview, AI tagging, confirm with a duplicate check, summary. Extraction from the CSV export is deterministic code that validates the required columns, and questions land as drafts, never straight to students."],
-        ["Session import", "The instructor pastes the text of a teaching session email, an edge function parses it into a structured question set with zod validation and a retry, she previews it, and one database function commits the whole set atomically."],
-        ["Question editor with an AI co-pilot", "Drafts a question in the instructor's voice and drafts the three distractor rationales on request. Everything the AI writes is editable and saved as a draft before the instructor publishes."],
-        ["Retrieval grounded in the instructor's writing", "pgvector search pulls the closest rationales the instructor authored and gives them to Claude as examples, so drafts follow her teaching style."],
+        ["ClassMarker import wizard", "Five steps: upload, preview, AI tagging, confirm with a duplicate check, summary. Extraction from the spreadsheet (CSV) export is deterministic code, meaning fixed rules rather than AI, that validates the required columns, and questions land as drafts, never straight to students."],
+        ["Session import", "The instructor pastes the text of a teaching session email, an edge function (a small program that runs on the server) parses it into a structured question set with zod validation (a check against a fixed format) and a retry, she previews it, and one database function commits the whole set atomically (all at once, or not at all)."],
+        ["Question editor with an AI co-pilot", "Drafts a question in the instructor's voice and drafts the three explanations for the wrong answer choices (distractor rationales) on request. Everything the AI writes is editable and saved as a draft before the instructor publishes."],
+        ["Drafts grounded in the instructor's writing (retrieval)", "A similarity search (pgvector) pulls the closest rationales the instructor authored and gives them to Claude as examples, so drafts follow her teaching style."],
         ["Blueprint versioning", "Content areas are versioned by blueprint year, so 2024 to 2026 questions can be mapped to the new three area structure instead of rewritten from scratch."],
         ["Student app", "Expo and React Native for iOS, Android and web: home with study stats, a free question of the day, browse topical sets, timed drills, progress and awards."],
-        ["Guardrails and cost control", "An AI generation log with per call cost accounting, daily rate limits on AI parsing, and row level security on every table."]
+        ["Guardrails and cost control", "An AI generation log with per call cost accounting, daily rate limits (caps on how often it can run) on AI parsing, and row level security (database access rules) on every table."]
       ],
       architecture: [
-        "One Supabase Postgres database shared by the admin console, the student app and the edge functions, with 30 forward migrations.",
-        "Row level security is the security boundary, with 126 Vitest cases testing the policies by role.",
-        "AI calls run server side only through a thin client that records model, tokens and cost for every call.",
-        "GitHub Actions runs lint and type checks and deploys the admin console to Vercel."
+        "One Postgres database on Supabase is shared by the admin console, the student app and the edge functions (small programs that run on the server), with 30 forward migrations (recorded step by step changes).",
+        "Row level security (access rules in the database) is the security boundary, with 126 Vitest cases testing the policies by role.",
+        "AI calls run server side only (never in the user's browser or phone), through a thin client that records model, tokens (units of AI usage) and cost for every call.",
+        "GitHub Actions runs lint and type checks (automatic code checks) and deploys the admin console to Vercel."
       ],
       ai: [
-        "Claude drafts questions and distractor rationales, grounded by retrieval over the instructor's own rationales.",
-        "Claude parses pasted session emails into structured question sets; zod validates the output and retries on a bad shape.",
+        "Claude drafts questions and the explanations for wrong answer choices (distractor rationales), grounded by retrieval over the instructor's own rationales.",
+        "Claude parses (reads and structures) pasted session emails into structured question sets; zod validates the output against a fixed format and retries on a bad shape.",
         "ClassMarker extraction is deliberately not AI, so a file either maps cleanly or fails loudly.",
         "Human in the loop throughout: AI output is always a draft that the instructor reviews and publishes."
       ],
@@ -297,10 +297,10 @@ window.PORTFOLIO = {
       fde: {
         discovery: "Started from the instructor's real workflow, a yearly revision and a migration off ClassMarker, and delivered an admin console plus a student app.",
         workflow: "Turned \"redo my questions every year\" into import, AI assisted revision, review and publish, with blueprint year versioning.",
-        integrations: "ClassMarker CSV import, Anthropic, OpenAI embeddings, Supabase Edge Functions and Vercel deploys from CI.",
-        data: "30 migrations, an atomic commit function and row level security as the only access boundary.",
-        testing: "126 row level security test cases and schema validation with retries on AI output.",
-        ai: "Retrieval grounded generation, structured output parsing, cost logging and rate limits, and human review before anything reaches students.",
+        integrations: "Imports from the old quiz tool (ClassMarker CSV), AI services (Anthropic, OpenAI embeddings), Supabase Edge Functions and Vercel deploys from CI (continuous integration).",
+        data: "30 migrations (recorded database changes), an atomic commit function (saves a whole set or nothing) and row level security as the only access boundary.",
+        testing: "126 row level security test cases (tests of who can see what) and schema validation (checking AI output against a fixed format) with retries on AI output.",
+        ai: "Retrieval grounded generation (AI drafts built from her own writing), structured output parsing, cost logging and rate limits, and human review before anything reaches students.",
         admin: "The instructor manages content areas, sets, teaching notes and AI settings herself, without engineering help."
       },
       screensNote: "Local copy running fictional demo data and the repository's sample seed questions. No real student or client data.",
@@ -351,10 +351,10 @@ window.PORTFOLIO = {
         discovery: "Led the product with Brandon Watson from discovery through go live, starting from how shops actually run their jobs.",
         workflow: "Designed a shop's real job flow (quote, artwork approval, production stages, invoice) as one connected product.",
         integrations: "Provided the list of integrations the product needed. I did not build them, and they are not shown on the public site, so this comes from my own account of the project.",
-        data: "Provided the data model the product was built on. I did not write the SQL or the code, and the model is not shown on the public site, so this comes from my own account of the project.",
+        data: "Provided the data model the product was built on (how its information is organized). I did not write the SQL (the database query language) or the code, and the model is not shown on the public site, so this comes from my own account of the project.",
         crm: "Designed customers, quotes, orders, production, inventory, invoicing and payments to work as one system.",
         admin: "Designed the shop owner's side: staff accounts that give each team member access to the workflow they need, one dashboard for active orders, deadlines and status, and reports on shop activity. Behind the sign in, Brandon and I also have a platform admin page for running Apparel Flow itself.",
-        ai: "The app uses AI to vectorize images. This sits behind the sign in, so it comes from my own account, not the public site."
+        ai: "The app uses AI to vectorize images (turn flat images into scalable vector artwork). This sits behind the sign in, so it comes from my own account, not the public site."
       },
       screensNote: "Public pages on the live site, signed out, Nov 8, 2026. The dashboard and production board are the site's own marketing images with sample shop names.",
       screens: [
@@ -375,30 +375,30 @@ window.PORTFOLIO.projects.push({
   live: "https://validdata.app",
   liveLabel: "validdata.app",
   builtLabel: "What shipped",
-  role: "CTO and product lead. With the methodology author, I turned a due diligence method into a deterministic product, wrote the specs, data model and acceptance criteria, and directed the build with Claude Code.",
+  role: "CTO and product lead. With the methodology author, I turned a due diligence method into a deterministic product (one where the same evidence always produces the same result), wrote the specs, data model and acceptance criteria, and directed the build with Claude Code.",
   client: "Co developed with Paul O'Brien of MediaTech Ventures, who stewards the methodology",
   stack: ["Next.js", "Supabase Postgres", "Row level security", "MFA in the database", "PGlite test runner", "Anthropic Claude (advisory only)", "Vercel"],
   facts: [
-    { value: "G0 to G4", label: "deterministic gate ladder, no model in the decision path" },
-    { value: "47", label: "forward migrations checked against a checksum manifest" },
-    { value: "171", label: "automated test files, including a golden evaluation harness" }
+    { value: "G0 to G4", label: "gate ladder: the same evidence always gets the same gate, with no AI model in the decision path (deterministic)" },
+    { value: "47", label: "database migrations (forward only), each locked so a change already in production can't be edited silently (checked against a checksum manifest)" },
+    { value: "171", label: "automated test files, including a golden evaluation harness (a fixed set of known cases with expected results)" }
   ],
   problem: "Accelerators, investors and lenders spend hours on startup diligence, and most of what they read is self reported. Scores and rankings hide how a decision was made. ValidData replaces claims with verified evidence and places each company on a gate ladder that anyone can audit, so the same evidence always produces the same result.",
   built: [
-    ["Gate Engine", "Verified evidence against the Standard's criteria produces a gate placement from G0 to G4. Deterministic, with no model in the path and no numeric score."],
-    ["Eligibility Engine", "Versioned requirement objects produce a plain determination, from Eligible to Ineligible, with the reason for each."],
-    ["Four personas", "Founder, program operator, investor and platform operator, each with its own views. Public profiles show achievements only; gaps stay private to the founder as paths to unlock."],
-    ["Consent and security in the database", "Row level security is the only consent boundary, MFA is enforced in the database, and every policy change ships with proofs."],
-    ["Evidence connectors", "A specified connector contract for founder initiated GitHub OAuth, traction data and link verification, with idempotent, retry safe pulls mapped to evidence records."],
+    ["Gate Engine", "Verified evidence against the Standard's criteria produces a gate placement from G0 to G4. Deterministic (the same evidence always gives the same result), with no AI model in the path and no numeric score."],
+    ["Eligibility Engine", "Versioned requirement objects (requirements that keep a version history) produce a plain determination, from Eligible to Ineligible, with the reason for each."],
+    ["Four personas (types of user)", "Founder, program operator, investor and platform operator, each with its own views. Public profiles show achievements only; gaps stay private to the founder as paths to unlock."],
+    ["Consent and security in the database", "Row level security (database access rules) is the only consent boundary, MFA (multi factor sign in) is enforced in the database, and every policy change ships with proofs (tests showing the rule holds)."],
+    ["Evidence connectors", "A specified connector contract (a written spec for outside connections) for founder initiated GitHub OAuth, traction data and link verification, with idempotent, retry safe pulls (pulling the same data twice is harmless) mapped to evidence records."],
     ["AI coaching, advisory only", "The coaching layer reads the verified record and drafts guidance. It can never write a gate or eligibility decision."]
   ],
   architecture: [
-    "Supabase Postgres with 47 forward only migrations, verified against a checksum manifest so an applied migration can never be edited silently.",
+    "A Postgres database on Supabase with 47 forward only migrations, verified against a checksum manifest so an applied migration can never be edited silently.",
     "171 automated test files, including a golden evaluation harness and determinism tests that prove repeat runs give the same placement.",
-    "Security definer functions pin their search path, checked by an automated sweep."
+    "Privileged database functions (security definer functions) pin their search path, which stops them picking up the wrong code, and an automated sweep checks it."
   ],
   ai: [
-    "AI never places a gate or decides eligibility. Those are compute over verified evidence.",
+    "AI never places a gate or decides eligibility. Those are computed from verified evidence by fixed rules.",
     "Raw observation, verified evidence, derived interpretation and advice are kept in separate fields, so advice can never be mistaken for evidence."
   ],
   status: [
@@ -406,13 +406,13 @@ window.PORTFOLIO.projects.push({
     ["partial", "Evidence connectors are specified, with the queue and token handling in place."],
     ["planned", "Public beta targeted for January 2027."]
   ],
-  outcome: "ValidData has not launched publicly. It is in private testing with three founders who are giving feedback, ahead of a public beta targeted for January 2027. In October 2026 I led a privacy fix for private research notes, verified in production with negative access tests for anonymous, founder, program operator and investor roles.",
+  outcome: "ValidData has not launched publicly. It is in private testing with three founders who are giving feedback, ahead of a public beta targeted for January 2027. In October 2026 I led a privacy fix for private research notes, verified in production with negative access tests (checks that a role is refused data it should not see) for anonymous, founder, program operator and investor roles.",
   fde: {
     discovery: "Turned an expert's diligence method into a deterministic, auditable product with the methodology author.",
     workflow: "Mapped how programs and investors qualify startups into gates and eligibility rules with stated reasons.",
-    integrations: "Specified evidence connectors with OAuth, idempotent pulls and encrypted tokens.",
-    data: "47 checksum verified migrations, four layer data separation and consent enforced in the database.",
-    testing: "Golden evaluation harness, determinism tests and row level security proofs for every policy change.",
+    integrations: "Specified connections to outside evidence sources, with OAuth sign in, idempotent pulls (safe to repeat) and encrypted tokens.",
+    data: "47 migrations locked against silent edits (checksum verified), four layer data separation and consent enforced in the database.",
+    testing: "Known answer test sets (golden evaluation harness), determinism tests (repeat runs match) and row level security proofs (access rule tests) for every policy change.",
     ai: "AI is advisory only and can never write a decision."
   },
   screens: []
@@ -434,7 +434,7 @@ window.PORTFOLIO.projects.push({
     "13 multimillion dollar vendor companies, including Masonite and Andersen",
     "Exterior and interior door catalogs, rebuilt from the ground up",
     "Two experiences: online Build and Buy for shoppers, and an associate-led in-store platform with deeper customization",
-    "Machine learning for valid spec combinations, with a human in the loop process when the model lagged",
+    "Machine learning to work out which door options can be built together (valid spec combinations), with a human in the loop process when the model lagged",
     "Team of 17 · release readiness across 2,000+ stores",
     "Three year cloud modernization of the same platform, tied to $750M+ in revenue"
   ],
@@ -445,11 +445,11 @@ window.PORTFOLIO.projects.push({
       "Day to day, I translated the business process into Features and Enablers, broke Epics into PI roadmaps, set definition of done and acceptance criteria with the teams, and ran System Demos. I led a team of 17 and ran change management and release readiness for releases across 2,000+ locations."
     ]],
     ["The AI behind it", [
-      "Every custom door is a set of choices: style, size, glass, finish, color and hardware, and not every combination can be built. We used machine learning to work out which specifications could be offered together with other features and colors. The ML did not mature as fast as we planned, so we built a process driven, human in the loop workflow where the model proposed combinations and people verified them in defined steps before they went live."
+      "Every custom door is a set of choices: style, size, glass, finish, color and hardware, and not every combination can be built. We used machine learning (ML) to work out which specifications could be offered together with other features and colors. The ML did not mature as fast as we planned, so we built a process driven, human in the loop workflow where the model proposed combinations and people verified them in defined steps before they went live."
     ]],
     ["The key call: launch in waves, not all at once", [
       "The big tradeoff was timing. We could wait until the ML, every vendor and every store were ready and launch the full catalog at once, or launch only what our half machine, half human process had built and checked, wave by wave.",
-      "I chose the rolling launch. The first stores and vendors went live early, and their feedback shaped improvements to the site for both shoppers and vendors. As each new vendor came on board, we shipped features built from that feedback and from UX research, so every wave launched on a better platform than the last. That is why the platform was already supporting $500M+ in sales in under 6 months, with less than half of the catalog live."
+      "I chose the rolling launch. The first stores and vendors went live early, and their feedback shaped improvements to the site for both shoppers and vendors. As each new vendor came on board, we shipped features built from that feedback and from user experience (UX) research, so every wave launched on a better platform than the last. That is why the platform was already supporting $500M+ in sales in under 6 months, with less than half of the catalog live."
     ]],
     ["The modernization", [
       "The same platform then went through a three year modernization that moved the legacy system to the cloud, for a business tied to $750M+ in revenue."
