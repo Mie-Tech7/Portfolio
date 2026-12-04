@@ -418,7 +418,7 @@ window.PORTFOLIO.projects.push({
   screens: []
 });
 
-/* In-seat enterprise work: employee work at The Home Depot, listed after the studio products. No logos or images. */
+/* In-seat enterprise work: employee work at The Home Depot, listed first. No logos or images. */
 window.PORTFOLIO.projects.push({
   slug: "home-depot-custom-door-catalog",
   name: "The Home Depot: Custom Door Catalog Platform",
@@ -434,6 +434,7 @@ window.PORTFOLIO.projects.push({
     "13 multimillion dollar vendor companies, including Masonite and Andersen",
     "Exterior and interior door catalogs, rebuilt from the ground up",
     "Two experiences: online Build and Buy for shoppers, and an associate-led in-store platform with deeper customization",
+    "Machine learning for valid spec combinations, with a human in the loop process when the model lagged",
     "Team of 17 · release readiness across 2,000+ stores",
     "Three year cloud modernization of the same platform, tied to $750M+ in revenue"
   ],
@@ -443,8 +444,11 @@ window.PORTFOLIO.projects.push({
       "I owned product for the rebuild of both the exterior and interior door catalogs. I worked directly with 13 multimillion dollar vendors, including Masonite and Andersen, to bring their custom door lines onto one platform that customers use online from home and that associates use in store. My team built both sides of it: every Build and Buy door experience on homedepot.com, where shoppers design a custom door and buy it themselves, and the in-store platform that Home Depot associates use to lead customers through a design with even more customization options.",
       "Day to day, I translated the business process into Features and Enablers, broke Epics into PI roadmaps, set definition of done and acceptance criteria with the teams, and ran System Demos. I led a team of 17 and ran change management and release readiness for releases across 2,000+ locations."
     ]],
+    ["The AI behind it", [
+      "Every custom door is a set of choices: style, size, glass, finish, color and hardware, and not every combination can be built. We used machine learning to work out which specifications could be offered together with other features and colors. The ML did not mature as fast as we planned, so we built a process driven, human in the loop workflow where the model proposed combinations and people verified them in defined steps before they went live."
+    ]],
     ["The key call: launch in waves, not all at once", [
-      "The big tradeoff was timing. We could wait until every vendor and every store was 100% ready and launch one complete product, or roll the platform out store by store and vendor by vendor.",
+      "The big tradeoff was timing. We could wait until the ML, every vendor and every store were ready and launch the full catalog at once, or launch only what our half machine, half human process had built and checked, wave by wave.",
       "I chose the rolling launch. The first stores and vendors went live early, and their feedback shaped improvements to the site for both shoppers and vendors. As each new vendor came on board, we shipped features built from that feedback and from UX research, so every wave launched on a better platform than the last. That is why the platform was already supporting $500M+ in sales in under 6 months, with less than half of the catalog live."
     ]],
     ["The modernization", [
@@ -463,7 +467,7 @@ window.PORTFOLIO.projects.push({
 });
 
 (function () {
-  var order = ["apparel-flow", "cb-medical-supply", "conference-buddy", "validdata", "savvy-social-work", "prismart", "ttde", "home-depot-custom-door-catalog"];
+  var order = ["home-depot-custom-door-catalog", "conference-buddy", "apparel-flow", "cb-medical-supply", "validdata", "savvy-social-work", "prismart", "ttde"];
   window.PORTFOLIO.projects.sort(function (a, b) { return order.indexOf(a.slug) - order.indexOf(b.slug); });
   window.PORTFOLIO.projects.forEach(function (p) { if (!p.design && !p.builtLabel) p.builtLabel = "What shipped"; });
 })();
