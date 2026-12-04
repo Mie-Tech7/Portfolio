@@ -458,6 +458,16 @@ window.PORTFOLIO.projects.push({
       "Enterprise transformation is won on the operating model and the people. Launching in waves, listening to the first stores and vendors, and getting release readiness right across 2,000+ locations mattered as much as the software. It is the same way I run forward deployed work today: ship to real users early, learn, and expand."
     ]]
   ],
+  /* Capability map only: product lead bubble, and no FDE section in the case study. */
+  mapMarker: "designed",
+  showFde: false,
+  fde: {
+    discovery: "Rebuilt the custom door catalog after the old provider was bought by a competitor, through launch across 2,000+ stores.",
+    workflow: "Brought 13 vendors' door lines into one platform for online shoppers and in-store associates.",
+    integrations: "Three year cloud modernization of the legacy platform.",
+    data: "Spec combination rules for what could be offered with other features and colors.",
+    ai: "ML for valid spec combinations, with a human in the loop process when the model lagged."
+  },
   link: {
     href: "https://www.homedepot.com/b/Doors-Windows-Exterior-Doors-Front-Doors-Fiberglass-Doors/N-5yc1vZc94b",
     text: "See the Build and Buy doors live on homedepot.com",

@@ -46,8 +46,9 @@
       var has = proj.fde && proj.fde[c.key];
       var cell = el("td");
       if (has) {
-        var cls = proj.design ? "dot designed" : "dot on";
-        var lbl = proj.design ? "Design or product lead, code not reviewed" : "Shown in a build checked against code";
+        var lead = proj.design || proj.mapMarker === "designed";
+        var cls = lead ? "dot designed" : "dot on";
+        var lbl = lead ? "Design or product lead, code not reviewed" : "Shown in a build checked against code";
         cell.appendChild(el("span", { class: cls, title: lbl, "aria-label": lbl }));
       } else {
         cell.appendChild(el("span", { class: "sr", "aria-label": "Not shown", text: "" }));
@@ -156,7 +157,7 @@
     if (proj.outcome) wrap.appendChild(el("section", { class: "block" }, [el("h3", { text: "Outcome" }), el("p", { class: "outcome", text: proj.outcome })]));
 
     // FDE mapping
-    if (proj.fde) {
+    if (proj.fde && proj.showFde !== false) {
       var fde = el("ul", { class: "fde" });
       caps.forEach(function (c) {
         if (proj.fde[c.key]) fde.appendChild(el("li", null, [el("b", { text: c.label }), el("span", { text: proj.fde[c.key] })]));
